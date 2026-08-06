@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marriage Registration Execution Plan</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #8b3a3a;
+    --accent-light: #f5ecec;
+    --border: #e0dbd5;
+    --table-header: #1a3a5c;
+    --table-stripe: #f5f2ef;
+    --nav-bg: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 17px; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.75; -webkit-font-smoothing: antialiased;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 3.5rem;
+  }
+  .nav-title {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.85rem; font-weight: 600; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-links a {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem; color: var(--accent); text-decoration: none;
+    margin-right: 1rem; white-space: nowrap;
+  }
+  .nav-links a:hover { text-decoration: underline; }
+  .lang-switcher { display: flex; flex-shrink: 0; }
+  .lang-switcher button {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem; font-weight: 500;
+    background: none; border: 1px solid var(--border);
+    padding: 0.35rem 0.85rem; cursor: pointer; color: var(--muted);
+    transition: all 0.15s;
+  }
+  .lang-switcher button:first-child { border-radius: 4px 0 0 4px; }
+  .lang-switcher button:last-child { border-radius: 0 4px 4px 0; }
+  .lang-switcher button + button { border-left: none; }
+  .lang-switcher button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .lang-switcher button:hover:not(.active) { background: var(--accent-light); color: var(--accent); }
+
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+  .lang-section { display: none; }
+  .lang-section.active { display: block; }
+
+  h1 { font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
+  .subtitle {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem; color: var(--muted); margin-bottom: 2.2rem; line-height: 1.5;
+  }
+  h2 {
+    font-size: 1.25rem; margin: 2.2rem 0 0.9rem;
+    padding-top: 0.9rem; border-top: 1px solid var(--border);
+  }
+  h3 { font-size: 1.02rem; margin: 1.4rem 0 0.6rem; }
+  p { margin-bottom: 0.85rem; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0 1.3rem; border: 1px solid var(--border); border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-family: system-ui, -apple-system, sans-serif; font-size: 0.82rem; line-height: 1.45; }
+  thead { background: var(--table-header); }
+  thead th { color: #fff; font-weight: 600; text-align: left; padding: 0.6rem 0.8rem; font-size: 0.78rem; }
+  tbody td { padding: 0.5rem 0.8rem; border-top: 1px solid var(--border); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--table-stripe); }
+  td.highlight { background: var(--accent-light); font-weight: 700; color: var(--accent); }
+
+  ul, ol { margin: 0.4rem 0 0.9rem 1.4rem; }
+  li { margin-bottom: 0.3rem; }
+
+  .tag { display: inline-block; font-family: system-ui, sans-serif; font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 3px; }
+  .tag-best { background: var(--accent); color: #fff; }
+  .tag-alt { background: var(--table-header); color: #fff; }
+
+  footer {
+    text-align: center; padding: 2rem 1.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 0.75rem; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 3rem;
+  }
+
+  @media (max-width: 640px) {
+    html { font-size: 16px; }
+    main { padding: 1.5rem 1rem 3rem; }
+    h1 { font-size: 1.45rem; }
+    nav { padding: 0 0.8rem; }
+    .nav-links a { display: none; }
+    .lang-switcher button { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+  }
+  @media print {
+    nav { position: static; border: none; }
+    .lang-switcher, .nav-links { display: none; }
+    body { font-size: 12pt; background: #fff; }
+    main { max-width: 100%; padding: 0; }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-title" id="nav-title">Marriage Registration · Execution Plan</span>
+  <div class="nav-links"><a href="index.html" data-i18n-nav="assessment">← Assessment</a></div>
+  <div class="lang-switcher">
+    <button data-lang="en" class="active">EN</button>
+    <button data-lang="de">DE</button>
+    <button data-lang="zh">中文</button>
+  </div>
+</nav>
+
+<main>
+  <div class="lang-section active" id="section-en"></div>
+  <div class="lang-section" id="section-de"></div>
+  <div class="lang-section" id="section-zh"></div>
+</main>
+
+<footer><span id="footer-text"></span></footer>
+
+<script>
+const L = {};
+
+/* ═══════════ ENGLISH ═══════════ */
+L.en = {
+  nav: 'Marriage Registration · Execution Plan',
+  footer: 'Updated Aug 6, 2026 · Chen Haiyang &amp; KIM BOWON',
+  content: `
+<h1>Marriage Registration — Execution Plan</h1>
+<p class="subtitle">Chen Haiyang (Beijing) &amp; KIM BOWON (Berlin, German citizen). KIM's holiday window: Sep 19 – Oct 11, 2026 (Berlin time). This page is the actionable execution plan: flights, documents, registration office, timeline.</p>
+
+<h2>1. Policy Preconditions</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Conclusion</th></tr></thead>
+<tbody>
+<tr><td>KIM's entry to China</td><td><strong>Visa-free for 30 days</strong> (policy extended to Dec 31, 2026; covers family visits). No visa needed. Carry an invitation letter from Chen Haiyang + flight booking as supporting documents.</td></tr>
+<tr><td>Registration location</td><td>New <em>Marriage Registration Regulation</em> (effective 2025-05-10): nationwide registration + hukou booklet no longer required. Chen Haiyang holds a Beijing work-residence permit (works in Beijing) → can register at <strong>any Beijing district civil affairs bureau</strong>, no need to return to Tianjin Wuqing.</td></tr>
+<tr><td>Document authentication</td><td>China joined the Hague Apostille Convention (2023-11-07). German documents with an Apostille are directly valid in China.</td></tr>
+</tbody></table></div>
+
+<h2>2. Flights (Final Recommendation)</h2>
+<p><strong>Best: Sep 21 (Mon) Berlin → Oct 9 (Fri) back, Turkish Airlines via Istanbul, 1 stop, ¥5,476 round-trip/person</strong> <span class="tag tag-best">BEST</span></p>
+<ul>
+<li>Outbound TK1722 10:45 → arrive Beijing 05:50 on Sep 22 (13h05m, shortest in window)</li>
+<li>Return TK197 07:20 → arrive Berlin 18:00 on Oct 9 (16h40m)</li>
+<li>Register on <strong>Sep 22 (Tue)</strong>; Oct 10–11 rest in Berlin</li>
+<li>Turkish Airlines includes 1 × 23kg checked bag; confirm both legs on one ticket (through-checked luggage)</li>
+</ul>
+
+<h3>2.1 Price Matrix (round-trip, ¥/person)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Outbound \\ Return</th><th>Oct 7</th><th>Oct 8</th><th>Oct 9</th><th>Oct 10</th><th>Oct 11</th></tr></thead>
+<tbody>
+<tr><td>Sep 19 Sat</td><td>¥5,516</td><td>¥5,516</td><td>¥5,516</td><td>—</td><td>¥5,555</td></tr>
+<tr><td>Sep 20 Sun</td><td>—</td><td>¥6,576¹</td><td><strong>¥5,373</strong></td><td>¥5,555</td><td><strong>¥5,414</strong></td></tr>
+<tr><td>Sep 21 Mon</td><td>¥5,335</td><td>¥5,335</td><td class="highlight">⭐ ¥5,476</td><td>¥5,516</td><td>¥5,375</td></tr>
+<tr><td>Sep 22 Tue</td><td>—</td><td><strong>¥5,335</strong></td><td><strong>¥5,335</strong></td><td>—</td><td>¥5,375</td></tr>
+<tr><td>Sep 23 Wed</td><td>—</td><td><strong>¥5,335</strong></td><td><strong>¥5,335</strong></td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note" style="font-family:system-ui;font-size:0.78rem;color:var(--muted)">¹High-tier results only in that query; actual may be lower. — = not queried. A ¥4,985 option on Sep 19 was excluded: it is a 2-stop routing (Berlin→Budapest→Istanbul→Beijing). Constraint: max 1 stop.</p>
+
+<h3>2.2 Candidates</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Rank</th><th>Route</th><th>Price</th><th>Outbound</th><th>Return</th><th>Total travel</th><th>Registration</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong> <span class="tag tag-best">BEST</span></td><td>Sep 21→Oct 9</td><td>¥5,476</td><td>TK1722 13h05m (arr 05:50 Sep 22)</td><td>TK197 16h40m (arr 18:00)</td><td><strong>29h45m</strong></td><td>Sep 22 (Tue)</td></tr>
+<tr><td>2</td><td>Sep 20→Oct 9</td><td>¥5,373</td><td>TK1726 18h20m (arr 15:35 Sep 21)</td><td>TK197 16h40m</td><td>35h</td><td>Sep 22 (Tue)</td></tr>
+<tr><td>3</td><td>Sep 21→Oct 9 (saving)</td><td>¥5,334</td><td>TK1726 18h20m (arr 15:35 Sep 22)</td><td>TK197 16h40m</td><td>35h</td><td>Sep 23 (Wed)</td></tr>
+<tr><td>4</td><td>Sep 22→Oct 9</td><td>¥5,335</td><td>TK1728 16h30m (arr 05:15 Sep 23)</td><td>TK197 16h40m</td><td>33h10m</td><td>Sep 23 (Wed)</td></tr>
+<tr><td>5</td><td>Sep 20→Oct 11</td><td>¥5,414</td><td>TK1726 18h20m</td><td>TK197 16h40m (Oct 11)</td><td>35h</td><td>Sep 22 (Tue)</td></tr>
+</tbody></table></div>
+
+<p><strong>Alternatives:</strong> Prefer afternoon arrival → Sep 20 outbound (¥5,373), but the outbound has a 6.5h overnight layover in Istanbul. Want to use the full 23-day holiday → Sep 20→Oct 11 (¥5,414), but fly home on Oct 11, only one evening before work on Oct 12.</p>
+
+<h2>3. KIM's Documents</h2>
+<h3>3.1 Certificate of No Impediment (Ledigkeitsbescheinigung)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Office</td><td>Standesamt at place of registration (Berlin). Online: <strong>service.berlin.de</strong> → search "Ehefähigkeitszeugnis beantragen"</td></tr>
+<tr><td>Documents</td><td>Passport, birth certificate, Meldebescheinigung (marital status), application form (download from German mission website)</td></tr>
+<tr><td>Fee / time</td><td>~€10 / 2–4 weeks — <strong>complete by mid-August</strong></td></tr>
+<tr><td>Validity</td><td>Generally 6 months</td></tr>
+</tbody></table></div>
+<h3>3.2 Hague Apostille</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Office</td><td>German Federal Office of Justice (BfJ) — <strong>bundesjustizamt.de</strong>, online application requires registration</td></tr>
+<tr><td>Fee / time</td><td>~€20–25 / 3–5 working days</td></tr>
+</tbody></table></div>
+<h3>3.3 Chinese Translation</h3>
+<p>Certified translation agency in Beijing (or notary office translation dept.), stamped Chinese translation, ~RMB 500–800. KIM scans the Apostilled certificate to Chen Haiyang in advance so translation is ready before she lands.</p>
+
+<h2>4. Registration in Beijing</h2>
+<h3>4.1 Office</h3>
+<ul>
+<li>Any Beijing district civil affairs bureau (city-wide); Chaoyang District: Chaoyang District Government Service Center Marriage Registration Branch, 208 A, Guangqu Road 28, Tel (010) 58631818</li>
+<li>Mon–Fri; Sat by appointment only. Free of charge.</li>
+</ul>
+<h3>4.2 Online Appointment</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Channel</th><th>Entry</th></tr></thead>
+<tbody>
+<tr><td>Beijing Civil Affairs online booking</td><td><strong>https://ggfw.mzj.beijing.gov.cn/jhyy/marryout/marry/index_yy.html</strong></td></tr>
+<tr><td>Jingtong mini-program</td><td>WeChat search "京通" → marriage registration booking</td></tr>
+<tr><td>Beijing Civil Affairs WeChat</td><td>WeChat search "北京民政" → bottom menu</td></tr>
+</tbody></table></div>
+<p>Bookings open for the next 15 calendar days, cutoff 15:00 the day before. <strong>Book the Sep 22 slot in early September.</strong></p>
+<h3>4.3 Documents on Site</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Party</th><th>Documents</th></tr></thead>
+<tbody>
+<tr><td>Chen Haiyang</td><td>Valid resident ID</td></tr>
+<tr><td>KIM BOWON</td><td>German passport + Certificate of No Impediment (with Apostille + Chinese translation, valid within 6 months)</td></tr>
+<tr><td>Both</td><td>3 two-inch joint photos (35×53mm, red/blue/white background)</td></tr>
+</tbody></table></div>
+<p>Process: appointment → sign declaration on site → document check → certificate issued on the spot.</p>
+
+<h2>5. Timeline</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Action</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>This week</td><td>Book flights on Ctrip: Sep 21 TK1722 + Oct 9 TK197 (Turkish 1 stop, ~¥5,476)</td><td>KIM</td></tr>
+<tr><td>This week</td><td>Apply for Ledigkeitsbescheinigung at Berlin Standesamt I</td><td>KIM</td></tr>
+<tr><td>By mid-Aug</td><td>Certificate issued → BfJ Apostille → scan to Chen Haiyang</td><td>KIM</td></tr>
+<tr><td>Mid-Aug</td><td>Beijing translation (RMB 500–800); book Sep 22 registration slot</td><td>Chen Haiyang</td></tr>
+<tr><td>Early Sep</td><td>Confirm appointment; prepare KIM's entry invitation letter (Chinese, family visit + marriage)</td><td>Chen Haiyang</td></tr>
+<tr><td>Sep 21</td><td>KIM departs Berlin (carry originals: certificate + Apostille + translation + photos)</td><td>KIM</td></tr>
+<tr><td>Sep 22</td><td>Register in Beijing → certificate issued same day</td><td>Both</td></tr>
+<tr><td>Oct 9</td><td>KIM returns (TK197 07:20 → arrive Berlin 18:00)</td><td>KIM</td></tr>
+</tbody></table></div>
+`
+};
+
+/* ═══════════ GERMAN ═══════════ */
+L.de = {
+  nav: 'Eheschließung · Umsetzungsplan',
+  footer: 'Aktualisiert 6. Aug 2026 · Chen Haiyang &amp; KIM BOWON',
+  content: `
+<h1>Eheschließung — Umsetzungsplan</h1>
+<p class="subtitle">Chen Haiyang (Peking) &amp; KIM BOWON (Berlin, deutsche Staatsbürgerin). KIMs Urlaubszeitraum: 19. Sep – 11. Okt 2026 (Berliner Zeit). Diese Seite ist der umsetzbare Plan: Flüge, Unterlagen, Standesamt, Zeitplan.</p>
+
+<h2>1. Politische Voraussetzungen</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Punkt</th><th>Ergebnis</th></tr></thead>
+<tbody>
+<tr><td>KIMs Einreise nach China</td><td><strong>Visumfrei für 30 Tage</strong> (Verlängerung bis 31.12.2026; umfasst Familienbesuche). Kein Visum nötig. Einladungsschreiben von Chen Haiyang + Flugbuchung als Nachweis mitführen.</td></tr>
+<tr><td>Registrierungsort</td><td>Neue <em>Verordnung zur Eheschließung</em> (ab 10.05.2025): landesweite Registrierung + Hukou-Buch nicht mehr erforderlich. Chen Haiyang hat eine Arbeits-Aufenthaltsbescheinigung in Peking → Registrierung bei <strong>jedem Bezirksamt für zivile Angelegenheiten in Peking</strong>, keine Rückkehr nach Tianjin Wuqing nötig.</td></tr>
+<tr><td>Dokumentenbeglaubigung</td><td>China ist dem Haager Apostille-Übereinkommen beigetreten (07.11.2023). Deutsche Dokumente mit Apostille sind in China direkt gültig.</td></tr>
+</tbody></table></div>
+
+<h2>2. Flüge (Endempfehlung)</h2>
+<p><strong>Beste Wahl: 21. Sep (Mo) Berlin → 9. Okt (Fr) zurück, Turkish Airlines über Istanbul, 1 Zwischenstopp, ¥5.476 Hin- und Rückflug/Person</strong> <span class="tag tag-best">BESTE</span></p>
+<ul>
+<li>Hinflug TK1722 10:45 → Ankunft Peking 05:50 am 22. Sep (13h05m, kürzeste im Zeitfenster)</li>
+<li>Rückflug TK197 07:20 → Ankunft Berlin 18:00 am 9. Okt (16h40m)</li>
+<li>Registrierung am <strong>22. Sep (Di)</strong>; 10.–11. Okt in Berlin erholen</li>
+<li>Turkish Airlines inkl. 1 × 23 kg Aufgabegepäck; beide Strecken auf einem Ticket bestätigen (durchgehendes Gepäck)</li>
+</ul>
+
+<h3>2.1 Preismatrix (Hin- und Rückflug, ¥/Person)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Hinflug \\ Rückflug</th><th>7. Okt</th><th>8. Okt</th><th>9. Okt</th><th>10. Okt</th><th>11. Okt</th></tr></thead>
+<tbody>
+<tr><td>19. Sep Sa</td><td>¥5.516</td><td>¥5.516</td><td>¥5.516</td><td>—</td><td>¥5.555</td></tr>
+<tr><td>20. Sep So</td><td>—</td><td>¥6.576¹</td><td><strong>¥5.373</strong></td><td>¥5.555</td><td><strong>¥5.414</strong></td></tr>
+<tr><td>21. Sep Mo</td><td>¥5.335</td><td>¥5.335</td><td class="highlight">⭐ ¥5.476</td><td>¥5.516</td><td>¥5.375</td></tr>
+<tr><td>22. Sep Di</td><td>—</td><td><strong>¥5.335</strong></td><td><strong>¥5.335</strong></td><td>—</td><td>¥5.375</td></tr>
+<tr><td>23. Sep Mi</td><td>—</td><td><strong>¥5.335</strong></td><td><strong>¥5.335</strong></td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note" style="font-family:system-ui;font-size:0.78rem;color:var(--muted)">¹Nur hochpreisige Optionen in dieser Abfrage; tatsächlich evtl. günstiger. — = nicht abgefragt. Ein ¥4.985-Angebot am 19. Sep wurde ausgeschlossen: 2 Zwischenstopps (Berlin→Budapest→Istanbul→Peking). Beschränkung: max. 1 Zwischenstopp.</p>
+
+<h3>2.2 Kandidaten</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Rang</th><th>Route</th><th>Preis</th><th>Hinflug</th><th>Rückflug</th><th>Gesamtreise</th><th>Registrierung</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong> <span class="tag tag-best">BESTE</span></td><td>21.09→09.10</td><td>¥5.476</td><td>TK1722 13h05m (Ank. 05:50 22.09)</td><td>TK197 16h40m (Ank. 18:00)</td><td><strong>29h45m</strong></td><td>22. Sep (Di)</td></tr>
+<tr><td>2</td><td>20.09→09.10</td><td>¥5.373</td><td>TK1726 18h20m (Ank. 15:35 21.09)</td><td>TK197 16h40m</td><td>35h</td><td>22. Sep (Di)</td></tr>
+<tr><td>3</td><td>21.09→09.10 (sparsam)</td><td>¥5.334</td><td>TK1726 18h20m (Ank. 15:35 22.09)</td><td>TK197 16h40m</td><td>35h</td><td>23. Sep (Mi)</td></tr>
+<tr><td>4</td><td>22.09→09.10</td><td>¥5.335</td><td>TK1728 16h30m (Ank. 05:15 23.09)</td><td>TK197 16h40m</td><td>33h10m</td><td>23. Sep (Mi)</td></tr>
+<tr><td>5</td><td>20.09→11.10</td><td>¥5.414</td><td>TK1726 18h20m</td><td>TK197 16h40m (11.10)</td><td>35h</td><td>22. Sep (Di)</td></tr>
+</tbody></table></div>
+
+<p><strong>Alternativen:</strong> Bevorzugte Ankunft am Nachmittag → Hinflug 20. Sep (¥5.373), aber Übernacht-Stopp 6,5h in Istanbul. Voller Urlaub (23 Tage) → 20.09→11.10 (¥5.414), aber Rückflug am 11.10, nur ein Abend vor der Arbeit am 12.10.</p>
+
+<h2>3. KIMs Unterlagen</h2>
+<h3>3.1 Ledigkeitsbescheinigung</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Punkt</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Behörde</td><td>Standesamt des Wohnorts (Berlin). Online: <strong>service.berlin.de</strong> → Suche "Ehefähigkeitszeugnis beantragen"</td></tr>
+<tr><td>Unterlagen</td><td>Reisepass, Geburtsurkunde, Meldebescheinigung (Familienstand), Antragsformular (Download auf Website der dt. Auslandsvertretung)</td></tr>
+<tr><td>Gebühr / Dauer</td><td>ca. 10 € / 2–4 Wochen — <strong>bis Mitte August erledigen</strong></td></tr>
+<tr><td>Gültigkeit</td><td>In der Regel 6 Monate</td></tr>
+</tbody></table></div>
+<h3>3.2 Apostille</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Punkt</th><th>Details</th></tr></thead>
+<tbody>
+<tr><td>Behörde</td><td>Bundesamt für Justiz (BfJ) — <strong>bundesjustizamt.de</strong>, Online-Antrag mit Registrierung</td></tr>
+<tr><td>Gebühr / Dauer</td><td>ca. 20–25 € / 3–5 Werktage</td></tr>
+</tbody></table></div>
+<h3>3.3 Chinesische Übersetzung</h3>
+<p>Zertifiziertes Übersetzungsbüro in Peking (oder Notariat), gestempelte chinesische Übersetzung, ca. 500–800 RMB. KIM scannt die apostillierte Bescheinigung vorab an Chen Haiyang, damit die Übersetzung vor ihrer Ankunft fertig ist.</p>
+
+<h2>4. Registrierung in Peking</h2>
+<h3>4.1 Behörde</h3>
+<ul>
+<li>Jedes Bezirksamt in Peking (stadtweit); Bezirk Chaoyang: Chaoyang District Government Service Center Marriage Registration Branch, 208 A, Guangqu Road 28, Tel. (010) 58631818</li>
+<li>Mo–Fr; Sa nur mit Termin. Kostenlos.</li>
+</ul>
+<h3>4.2 Online-Termin</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Kanal</th><th>Einstieg</th></tr></thead>
+<tbody>
+<tr><td>Online-Buchung (Zivilangelegenheiten Peking)</td><td><strong>https://ggfw.mzj.beijing.gov.cn/jhyy/marryout/marry/index_yy.html</strong></td></tr>
+<tr><td>Jingtong-Miniprogramm</td><td>WeChat-Suche "京通" → Eheschließung buchen</td></tr>
+<tr><td>WeChat "北京民政"</td><td>WeChat-Suche "北京民政" → unteres Menü</td></tr>
+</tbody></table></div>
+<p>Termine für die nächsten 15 Kalendertage buchbar, Frist 15:00 am Vortag. <strong>Termin für den 22. Sep Anfang September buchen.</strong></p>
+<h3>4.3 Unterlagen vor Ort</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Partei</th><th>Unterlagen</th></tr></thead>
+<tbody>
+<tr><td>Chen Haiyang</td><td>Gültiger Personalausweis</td></tr>
+<tr><td>KIM BOWON</td><td>Deutscher Reisepass + Ledigkeitsbescheinigung (mit Apostille + chinesischer Übersetzung, innerhalb 6 Monaten)</td></tr>
+<tr><td>Beide</td><td>3 Passfotos zu zweit (35×53mm, roter/blauer/weißer Hintergrund)</td></tr>
+</tbody></table></div>
+<p>Ablauf: Termin → Erklärung vor Ort unterschreiben → Prüfung → Urkunde sofort ausgestellt.</p>
+
+<h2>5. Zeitplan</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Wann</th><th>Aktion</th><th>Wer</th></tr></thead>
+<tbody>
+<tr><td>Diese Woche</td><td>Flüge auf Ctrip buchen: 21.09 TK1722 + 09.10 TK197 (Turkish 1 Stopp, ~¥5.476)</td><td>KIM</td></tr>
+<tr><td>Diese Woche</td><td>Ledigkeitsbescheinigung beim Standesamt I Berlin beantragen</td><td>KIM</td></tr>
+<tr><td>Bis Mitte Aug.</td><td>Bescheinigung erhalten → BfJ-Apostille → Scan an Chen Haiyang</td><td>KIM</td></tr>
+<tr><td>Mitte Aug.</td><td>Übersetzung in Peking (500–800 RMB); Termin 22. Sep buchen</td><td>Chen Haiyang</td></tr>
+<tr><td>Anfang Sep</td><td>Termin bestätigen; Einladungsschreiben für KIM vorbereiten (Chinesisch, Familienbesuch + Eheschließung)</td><td>Chen Haiyang</td></tr>
+<tr><td>21. Sep</td><td>KIM fliegt ab Berlin (Originale mitnehmen: Bescheinigung + Apostille + Übersetzung + Fotos)</td><td>KIM</td></tr>
+<tr><td>22. Sep</td><td>Registrierung in Peking → Urkunde noch am selben Tag</td><td>Beide</td></tr>
+<tr><td>09. Okt</td><td>KIM Rückflug (TK197 07:20 → Ankunft Berlin 18:00)</td><td>KIM</td></tr>
+</tbody></table></div>
+`
+};
+
+/* ═══════════ CHINESE ═══════════ */
+L.zh = {
+  nav: '中德婚姻注册 · 9 月执行方案',
+  footer: '更新于 2026-08-06 · 陈海洋 &amp; KIM BOWON',
+  content: `
+<h1>中德婚姻注册 · 9 月执行方案</h1>
+<p class="subtitle">陈海洋（北京）× KIM BOWON（柏林，德国公民）。KIM 假期窗口：2026-09-19 至 10-11（柏林时间）。本页为可直接执行的方案：机票、文件、领证、时间线。</p>
+
+<h2>一、政策前提</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>事项</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>KIM 入境</td><td>德国公民免签入境中国 <strong>30 天</strong>（政策延至 2026-12-31，含探亲访友事由），无需签证。入境携带陈海洋邀请函 + 机票订单备查</td></tr>
+<tr><td>领证地点</td><td>新《婚姻登记条例》（2025-05-10）<strong>全国通办 + 不再要求户口簿</strong>。陈海洋持北京工作居住证（工作地在京），可在<strong>北京任一区民政局</strong>登记，无需回天津武清</td></tr>
+<tr><td>文件认证</td><td>中国已加入海牙公约（2023-11-07），德国文件办 Apostille 后在中国直接有效</td></tr>
+</tbody></table></div>
+
+<h2>二、机票（最终推荐）</h2>
+<p><strong>首选：9/21（周一）柏林 → 10/9（周五）回，土耳其航空经伊斯坦布尔 1 次中转，往返 ¥5,476/人</strong> <span class="tag tag-best">最优</span></p>
+<ul>
+<li>去程 TK1722 10:45 → 9/22 05:50 抵京（13h05m，全窗口最短）</li>
+<li>返程 TK197 07:20 → 10/9 18:00 抵柏林（16h40m）</li>
+<li><strong>9/22（周二）登记</strong>；10/10–11 柏林休整两天</li>
+<li>土航含 1 件 23kg 托运行李；下单确认两段同一票号（行李直挂）</li>
+</ul>
+
+<h3>2.1 价格矩阵（往返 ¥/人）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>去程 \ 返程</th><th>10/7</th><th>10/8</th><th>10/9</th><th>10/10</th><th>10/11</th></tr></thead>
+<tbody>
+<tr><td>9/19 周六</td><td>¥5,516</td><td>¥5,516</td><td>¥5,516</td><td>—</td><td>¥5,555</td></tr>
+<tr><td>9/20 周日</td><td>—</td><td>¥6,576¹</td><td><strong>¥5,373</strong></td><td>¥5,555</td><td><strong>¥5,414</strong></td></tr>
+<tr><td>9/21 周一</td><td>¥5,335</td><td>¥5,335</td><td class="highlight">⭐ ¥5,476</td><td>¥5,516</td><td>¥5,375</td></tr>
+<tr><td>9/22 周二</td><td>—</td><td><strong>¥5,335</strong></td><td><strong>¥5,335</strong></td><td>—</td><td>¥5,375</td></tr>
+<tr><td>9/23 周三</td><td>—</td><td><strong>¥5,335</strong></td><td><strong>¥5,335</strong></td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note" style="font-family:system-ui;font-size:0.78rem;color:var(--muted)">¹该查询仅返回高价档，实际可能更低；— = 未查询。9/19 的 ¥4,985 已排除：实为 2 次中转（柏林→布达佩斯→伊斯坦布尔→北京）。约束：最多 1 次中转。</p>
+
+<h3>2.2 候选排序</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>排名</th><th>组合</th><th>价格</th><th>去程</th><th>返程</th><th>总行程</th><th>登记</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong> <span class="tag tag-best">最优</span></td><td>9/21→10/9</td><td>¥5,476</td><td>TK1722 13h05m（9/22 05:50 到）</td><td>TK197 16h40m（18:00 到）</td><td><strong>29h45m</strong></td><td>9/22（周二）</td></tr>
+<tr><td>2</td><td>9/20→10/9</td><td>¥5,373</td><td>TK1726 18h20m（9/21 15:35 到）</td><td>TK197 16h40m</td><td>35h</td><td>9/22（周二）</td></tr>
+<tr><td>3</td><td>9/21→10/9（省 142）</td><td>¥5,334</td><td>TK1726 18h20m（9/22 15:35 到）</td><td>TK197 16h40m</td><td>35h</td><td>9/23（周三）</td></tr>
+<tr><td>4</td><td>9/22→10/9</td><td>¥5,335</td><td>TK1728 16h30m（9/23 05:15 到）</td><td>TK197 16h40m</td><td>33h10m</td><td>9/23（周三）</td></tr>
+<tr><td>5</td><td>9/20→10/11</td><td>¥5,414</td><td>TK1726 18h20m</td><td>TK197 16h40m（10/11）</td><td>35h</td><td>9/22（周二）</td></tr>
+</tbody></table></div>
+
+<p><strong>备选</strong>：想下午从容抵京 → 9/20 去（¥5,373），但去程 IST 过夜转机 6.5h 更累。想假期用满 23 天 → 9/20→10/11（¥5,414），但 10/11 当天长途飞行，10/12 上班前只休一晚。</p>
+
+<h2>三、KIM 的文件办理</h2>
+<h3>3.1 无配偶证明（Ledigkeitsbescheinigung）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>机构</td><td>户籍地 Standesamt（柏林）。线上入口：<strong>service.berlin.de</strong> 搜 "Ehefähigkeitszeugnis beantragen"</td></tr>
+<tr><td>材料</td><td>护照、出生证明、含婚姻状态的 Meldebescheinigung、申请表（德驻华使领馆官网可下载）</td></tr>
+<tr><td>费用/时间</td><td>约 10 € / 2–4 周——<strong>8 月中旬前办完</strong></td></tr>
+<tr><td>有效期</td><td>一般 6 个月</td></tr>
+</tbody></table></div>
+<h3>3.2 海牙 Apostille</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>项目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td>机构</td><td>德国联邦司法署 BfJ——<strong>bundesjustizamt.de</strong>，在线申请需注册</td></tr>
+<tr><td>费用/时间</td><td>约 20–25 € / 3–5 工作日</td></tr>
+</tbody></table></div>
+<h3>3.3 中文翻译</h3>
+<p>北京涉外资质翻译机构（或公证处翻译部），盖章中文译本，约 500–800 元。KIM 拿到 Apostille 后扫描发给陈海洋提前翻译，人到直接用。</p>
+
+<h2>四、北京领证</h2>
+<h3>4.1 机构</h3>
+<ul>
+<li>北京任一区民政局婚姻登记处（全市通办）；朝阳区：朝阳区政务服务中心婚姻登记分中心，广渠路 28 号院甲 208，电话 (010) 58631818</li>
+<li>周一至周五办公；周六仅预约登记。免费</li>
+</ul>
+<h3>4.2 线上预约</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>渠道</th><th>入口</th></tr></thead>
+<tbody>
+<tr><td>北京市民政局婚姻登记预约</td><td><strong>https://ggfw.mzj.beijing.gov.cn/jhyy/marryout/marry/index_yy.html</strong></td></tr>
+<tr><td>京通小程序</td><td>微信搜"京通" → 婚姻登记预约</td></tr>
+<tr><td>北京民政公众号</td><td>微信搜"北京民政" → 底部菜单</td></tr>
+</tbody></table></div>
+<p>可约未来 15 日内登记日，截止前一天 15:00。<strong>9 月初预约 9/22（周二）的号。</strong></p>
+<h3>4.3 材料清单</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>当事人</th><th>材料</th></tr></thead>
+<tbody>
+<tr><td>陈海洋</td><td>有效居民身份证</td></tr>
+<tr><td>KIM BOWON</td><td>德国护照 + 无配偶证明（含 Apostille + 中文翻译，6 个月内有效）</td></tr>
+<tr><td>双方</td><td>3 张 2 寸双方近期半身免冠同版合影（35×53mm，红/蓝/白底）</td></tr>
+</tbody></table></div>
+<p>流程：预约 → 到场填《申请结婚登记声明书》→ 查验 → 当场发证。</p>
+
+<h2>五、行动清单</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>时间</th><th>事项</th><th>负责人</th></tr></thead>
+<tbody>
+<tr><td>本周</td><td>携程下单：9/21 去 TK1722 + 10/9 回 TK197（土航 1 转，约 ¥5,476）</td><td>KIM</td></tr>
+<tr><td>本周</td><td>柏林 Standesamt I 柜台申请无配偶证明</td><td>KIM</td></tr>
+<tr><td>8 月中旬前</td><td>无配偶证明到手 → BfJ 办 Apostille → 扫描发陈海洋</td><td>KIM</td></tr>
+<tr><td>8 月中旬</td><td>北京翻译（500–800 元）；预约 9/22 登记号</td><td>陈海洋</td></tr>
+<tr><td>9 月初</td><td>确认登记预约；准备 KIM 入境邀请函（中文，探亲+结婚）</td><td>陈海洋</td></tr>
+<tr><td>9/21</td><td>KIM 柏林出发（随身带原件：无配偶证明+Apostille+翻译+照片）</td><td>KIM</td></tr>
+<tr><td>9/22</td><td>北京登记 → 当场领证</td><td>双方</td></tr>
+<tr><td>10/9</td><td>KIM 返程（TK197 07:20 → 18:00 抵柏林）</td><td>KIM</td></tr>
+</tbody></table></div>
+`
+};
+
+// ── Language switching ──
+function switchLang(lang) {
+  document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + lang).classList.add('active');
+  document.querySelectorAll('.lang-switcher button').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-lang="' + lang + '"]').classList.add('active');
+  document.getElementById('nav-title').textContent = L[lang].nav;
+  document.getElementById('footer-text').innerHTML = L[lang].footer;
+  document.querySelectorAll('[data-i18n-nav]').forEach(el => {
+    el.textContent = lang === 'de' ? '← Bewertung' : lang === 'zh' ? '← 方案评估' : '← Assessment';
+  });
+  document.documentElement.lang = lang === 'zh' ? 'zh' : lang === 'de' ? 'de' : 'en';
+  localStorage.setItem('marriage-plan-lang', lang);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('section-en').innerHTML = L.en.content;
+  document.getElementById('section-de').innerHTML = L.de.content;
+  document.getElementById('section-zh').innerHTML = L.zh.content;
+  const saved = localStorage.getItem('marriage-plan-lang') || 'en';
+  switchLang(saved);
+  document.querySelectorAll('.lang-switcher button').forEach(btn => {
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+  });
+});
+</script>
+</body>
+</html>
